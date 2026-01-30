@@ -1,0 +1,22 @@
+# Onsite: backend + frontend. DB is embedded (SQLite in backend) for MVP.
+# For production: add a postgres service and set DATABASE_URL.
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/onsite.db
+    volumes:
+      - backend_data:/app/data
+    working_dir: /app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:
